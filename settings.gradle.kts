@@ -1,1 +1,1 @@
-rootProject.name = "log-limpo"
+rootProject.name = "clean-log"

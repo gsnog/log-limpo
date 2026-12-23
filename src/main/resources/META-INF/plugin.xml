@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>br.loglimpo</id>
-    <name>Log Limpo</name>
-    <version>1.0.1</version>
+    <name>Clean Log</name>
+    <version>1.0.2</version>
     <vendor email="giovanasnogueira@gmail.com">gsnog</vendor>
     <idea-version since-build="233"/>
     <description><![CDATA[
@@ -13,13 +13,13 @@
             <li><b>Shorter stack traces:</b> library frames are folded, and your own frames are highlighted. Click a fold to expand it.</li>
         </ul>
         <p>Works with the default log formats of Spring Boot, Logback and Quarkus, and with lines that start with the log level.
-        Turn it on or off in <b>Tools | Log Limpo</b>. The text of folded lines is in Portuguese.
+        Turn it on or off in <b>Tools | Clean Log</b>. The text of folded lines is in Portuguese.
         It does not apply to the Terminal tool window.</p>
         <p><b>Português:</b> deixa o log das abas Run e Debug mais fácil de ler, com cores por nível, etiquetas que mostram
         de onde veio cada linha (seu código, Spring, JPA, H2, SQL...) e linhas de bibliotecas recolhidas nas pilhas de erro.</p>
     ]]></description>
     <change-notes><![CDATA[
-        <p>First public release.</p>
+        <p>Renamed from Log Limpo to Clean Log. No changes in behavior.</p>
     ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
@@ -31,7 +31,7 @@
 
     <actions>
         <action id="br.loglimpo.LigarDesligar" class="br.loglimpo.AcaoLigarDesligar"
-                text="Log Limpo" description="Liga ou desliga as cores e etiquetas do Log Limpo">
+                text="Clean Log" description="Liga ou desliga as cores e etiquetas do Clean Log">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
         </action>
     </actions>

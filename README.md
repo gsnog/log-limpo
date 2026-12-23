@@ -1,12 +1,12 @@
-# Log Limpo
+# Clean Log
 
 Plugin para IntelliJ (2023.3 ou mais novo) que deixa o log da aba **Run/Debug** mais legível.
 
 ## Instalar
 
 1. Settings > Plugins > engrenagem > **Install Plugin from Disk...**
-2. Escolha `log-limpo-1.0.1.zip` (sem descompactar) e reinicie a IDE se ela pedir.
-3. Rode o programa de novo. Para ligar ou desligar: **Tools > Log Limpo** (vale para as próximas linhas).
+2. Escolha `clean-log-1.0.2.zip` (sem descompactar) e reinicie a IDE se ela pedir.
+3. Rode o programa de novo. Para ligar ou desligar: **Tools > Clean Log** (vale para as próximas linhas).
 
 ## Etiquetas
 
