@@ -97,8 +97,8 @@ public final class Analisador {
             Origem origem = bibliotecaDoFrame(linha);
             if (origem != null) nomes.add(origem.etiqueta);
         }
-        String quantidade = linhas.size() == 1 ? "1 linha" : linhas.size() + " linhas";
-        return "  … " + quantidade + " de biblioteca (" + String.join(", ", nomes) + ")";
+        String quantidade = linhas.size() == 1 ? "1 library line" : linhas.size() + " library lines";
+        return "  … " + quantidade + " (" + String.join(", ", nomes) + ")";
     }
 
     private LinhaAnalisada comLogger(String linha, Matcher m) {

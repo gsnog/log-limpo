@@ -16,7 +16,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 
-/** Etiqueta colorida (APP, H2, SPRNG...) desenhada na linha. É só visual: não entra no texto copiado. */
+/** Etiqueta colorida (APP, DB, SPRNG...) desenhada na linha. É só visual: não entra no texto copiado. */
 final class Etiqueta extends Filter.ResultItem implements InlayProvider {
     private final Origem origem;
 

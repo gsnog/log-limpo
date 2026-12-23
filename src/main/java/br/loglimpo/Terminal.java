@@ -14,8 +14,8 @@ import java.util.regex.Pattern;
 
 /**
  * Versão para o terminal. Não depende do IntelliJ.
- * Uso: java -jar log-limpo-terminal.jar [--tudo] mvn spring-boot:run
- * Sem comando, lê a entrada padrão: programa | java -jar log-limpo-terminal.jar
+ * Uso: java -jar clean-log-terminal.jar [--all] mvn spring-boot:run
+ * Sem comando, lê a entrada padrão: programa | java -jar clean-log-terminal.jar
  */
 public final class Terminal {
     private static final Pattern ANSI = Pattern.compile("\u001B\\[[0-9;?]*[A-Za-z]");
@@ -33,15 +33,15 @@ public final class Terminal {
     }
 
     public static void main(String[] args) throws Exception {
-        boolean tudo = args.length > 0 && args[0].equals("--tudo");
+        boolean tudo = args.length > 0 && args[0].equals("--all");
         List<String> comando = new ArrayList<>(Arrays.asList(args).subList(tudo ? 1 : 0, args.length));
         PrintStream saida = new PrintStream(System.out, true, codificacao("stdout.encoding"));
         Terminal terminal = new Terminal(saida, tudo);
 
         if (comando.isEmpty()) {
             if (System.console() != null && System.in.available() == 0 && args.length == 0) {
-                saida.println("Uso: java -jar log-limpo-terminal.jar [--tudo] <comando>");
-                saida.println("Ex.: java -jar log-limpo-terminal.jar mvn spring-boot:run");
+                saida.println("Usage: java -jar clean-log-terminal.jar [--all] <command>");
+                saida.println("Example: java -jar clean-log-terminal.jar mvn spring-boot:run");
             }
             terminal.ler(System.in);
             return;
@@ -54,7 +54,7 @@ public final class Terminal {
             processo = new ProcessBuilder(comando).redirectErrorStream(true)
                     .redirectInput(ProcessBuilder.Redirect.INHERIT).start();
         } catch (IOException e) {
-            saida.println("Não consegui rodar o comando: " + e.getMessage());
+            saida.println("Could not run the command: " + e.getMessage());
             System.exit(127);
             return;
         }

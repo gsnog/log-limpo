@@ -1,43 +1,42 @@
 # Clean Log
 
-Plugin para IntelliJ (2023.3 ou mais novo) que deixa o log da aba **Run/Debug** mais legível.
+Plugin for IntelliJ-based IDEs (2023.3 or newer) that makes the log in the **Run/Debug** consoles easier to read.
 
-## Instalar
+## Install from disk
 
-1. Settings > Plugins > engrenagem > **Install Plugin from Disk...**
-2. Escolha `clean-log-1.0.2.zip` (sem descompactar) e reinicie a IDE se ela pedir.
-3. Rode o programa de novo. Para ligar ou desligar: **Tools > Clean Log** (vale para as próximas linhas).
+1. Settings > Plugins > gear icon > **Install Plugin from Disk...**
+2. Select `clean-log-1.0.3.zip` (do not unzip it).
+3. Run your program again. Turn it on or off in **Tools > Clean Log** (applies to new lines).
 
-## Etiquetas
+## Labels
 
-| Etiqueta | Origem |
+| Label | Origin |
 |---|---|
-| APP | seu código |
-| SPRNG / SECUR | Spring / Spring Security |
-| JPA / SQL | Hibernate e JPA / comandos SQL |
-| H2 / BANCO / MIGR | H2 / Hikari, drivers e Spring Data / Flyway e Liquibase |
-| WEB / FILA | Tomcat, Jetty, Netty / Kafka, RabbitMQ |
-| JAVA / LIB | JDK / outras bibliotecas |
+| APP | your code |
+| SPRNG / SEC | Spring / Spring Security |
+| JPA / SQL | Hibernate and JPA / SQL statements |
+| H2 / DB / MIGR | H2 / Hikari, drivers and Spring Data / Flyway and Liquibase |
+| WEB / QUEUE | Tomcat, Jetty, Netty / Kafka, RabbitMQ |
+| JAVA / LIB | JDK / other libraries |
 
-O pacote do seu projeto é descoberto pela linha "Starting ... using Java" do Spring Boot.
-Sem essa linha, todo pacote que não é de biblioteca conhecida aparece como APP.
+Your project's package is learned from Spring Boot's "Starting ... using Java" line.
+Without it, any package that is not a known library is labeled APP.
 
-## Mudar
+## Terminal
 
-- Cores: `src/main/java/br/loglimpo/Cores.java`
-- Bibliotecas e etiquetas: `src/main/java/br/loglimpo/Origem.java`
+The plugin does not apply to the Terminal tool window. Use `clean-log-terminal.jar` (Java 17+) there:
 
-Depois, abra a pasta no IntelliJ e rode a tarefa `buildPlugin` (Gradle 9, Java 17+). O zip sai em
-`build/distributions`. A tarefa `runIde` abre uma IDE separada para testar.
+    java -jar clean-log-terminal.jar mvn spring-boot:run
 
-Teste do analisador: rode o `main` de `AnalisadorTeste`.
+Add `--all` before the command to only add colors, without shortening anything.
 
-## Limite
+## Development
 
-Feito para a aba Run/Debug. Na aba Terminal as cores e etiquetas não aparecem.
+- Colors: `src/main/java/br/loglimpo/Cores.java`
+- Libraries and labels: `src/main/java/br/loglimpo/Origem.java`
+- `buildPlugin` creates the zip in `build/distributions`; `runIde` opens a test IDE (Gradle 9, Java 17+).
+- Parser test: run the `main` method of `AnalisadorTeste`.
 
-## No terminal
+## License
 
-`log-limpo-terminal.jar` faz o mesmo em qualquer terminal: `java -jar log-limpo-terminal.jar mvn spring-boot:run`.
-Use `--tudo` antes do comando para não resumir nada (só colorir).
-Fonte: `Terminal.java`, mais `Analisador`, `LinhaAnalisada`, `Trecho`, `Nivel` e `Origem`.
+MIT
