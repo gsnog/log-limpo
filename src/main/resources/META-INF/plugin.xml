@@ -1,0 +1,38 @@
+<idea-plugin>
+    <id>br.loglimpo</id>
+    <name>Log Limpo</name>
+    <version>1.0.1</version>
+    <vendor email="giovanasnogueira@gmail.com">gsnog</vendor>
+    <idea-version since-build="233"/>
+    <description><![CDATA[
+        <p>Makes the log in the Run and Debug consoles easier to read, with no setup.</p>
+        <ul>
+            <li><b>Colors by level:</b> ERROR, WARN, INFO and DEBUG stand out from each other.</li>
+            <li><b>Origin labels:</b> each recognized log line shows where it came from, such as your own code (APP), Spring, JPA, H2, SQL or the web server.</li>
+            <li><b>Less noise:</b> date, PID and thread name are dimmed.</li>
+            <li><b>Shorter stack traces:</b> library frames are folded, and your own frames are highlighted. Click a fold to expand it.</li>
+        </ul>
+        <p>Works with the default log formats of Spring Boot, Logback and Quarkus, and with lines that start with the log level.
+        Turn it on or off in <b>Tools | Log Limpo</b>. The text of folded lines is in Portuguese.
+        It does not apply to the Terminal tool window.</p>
+        <p><b>Português:</b> deixa o log das abas Run e Debug mais fácil de ler, com cores por nível, etiquetas que mostram
+        de onde veio cada linha (seu código, Spring, JPA, H2, SQL...) e linhas de bibliotecas recolhidas nas pilhas de erro.</p>
+    ]]></description>
+    <change-notes><![CDATA[
+        <p>First public release.</p>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <consoleFilterProvider implementation="br.loglimpo.ProvedorDeFiltro"/>
+        <console.folding implementation="br.loglimpo.DobraDeBibliotecas"/>
+    </extensions>
+
+    <actions>
+        <action id="br.loglimpo.LigarDesligar" class="br.loglimpo.AcaoLigarDesligar"
+                text="Log Limpo" description="Liga ou desliga as cores e etiquetas do Log Limpo">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
